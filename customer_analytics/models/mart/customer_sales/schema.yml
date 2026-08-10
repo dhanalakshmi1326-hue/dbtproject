@@ -1,0 +1,38 @@
+version: 2
+
+models:
+  - name: fct_customer_sales
+    description: "Customer-level sales performance metrics."
+
+    columns:
+      - name: customer_id
+        description: "Unique customer identifier."
+        tests:
+          - not_null
+          - unique
+
+      - name: total_orders
+        description: "Total number of orders placed by the customer."
+        tests:
+          - not_null
+
+      - name: total_spent
+        description: "Total value of non-cancelled orders."
+
+      - name: average_order_value
+        description: "Average value of non-cancelled orders."
+
+      - name: total_quantity
+        description: "Total quantity of products purchased in non-cancelled orders."
+
+      - name: total_items
+        description: "Total number of order item lines in non-cancelled orders."
+
+      - name: last_order_date
+        description: "Most recent non-cancelled order date."
+
+      - name: completed_orders
+        description: "Number of non-cancelled orders."
+
+      - name: cancelled_orders
+        description: "Number of cancelled orders."
