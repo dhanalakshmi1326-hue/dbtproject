@@ -1,0 +1,25 @@
+version: 2
+
+seeds:
+
+  - name: order_status_mapping
+
+    description: "Reference mapping for order statuses."
+
+    columns:
+
+      - name: order_status
+        description: "Business status of an order."
+        tests:
+          - not_null
+          - unique
+
+      - name: description
+        description: "Business description of the order status."
+        tests:
+          - not_null
+
+      - name: is_active
+        description: "Indicates whether the status is currently active."
+        tests:
+          - not_null

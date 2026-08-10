@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: int_order_details
+
+    description: "Order line-level details enriched with product information."
+
+    columns:
+
+      - name: order_id
+        description: "Identifier of the order."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_orders')
+              field: order_id
+
+      - name: order_item_id
+        description: "Unique identifier for the order line."
+        tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: "Customer who placed the order."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+
+      - name: product_id
+        description: "Product included in the order."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+
+      - name: quantity
+        description: "Number of units ordered."
+        tests:
+          - not_null
+
+      - name: unit_price
+        description: "Price per unit."
+        tests:
+          - not_null
+
+      - name: line_amount
+        description: "Quantity multiplied by unit price."
+        tests:
+          - not_null
