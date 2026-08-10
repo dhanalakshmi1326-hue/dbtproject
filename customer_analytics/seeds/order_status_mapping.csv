@@ -1,0 +1,5 @@
+order_status,description,is_active
+COMPLETED,Order successfully completed,true
+SHIPPED,Order shipped to customer,true
+CANCELLED,Order cancelled,false
+PENDING,Order is awaiting processing,true

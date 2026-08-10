@@ -1,0 +1,10 @@
+customer_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      role: ACCOUNTADMIN
+      warehouse: CUSTOMER_DBT_WH
+      database: CUSTOMER_ANALYTICS_DB
+      schema: DEV
+      threads: 8

@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_payments
+
+    description: "Cleaned and standardized payment records."
+
+    columns:
+
+      - name: payment_id
+        description: "Identifier for the payment record."
+
+        tests:
+          - not_null
+
+      - name: order_id
+        description: "Order associated with the payment."
+
+        tests:
+          - not_null
+
+      - name: payment_date
+        description: "Date the payment was processed."
+
+        tests:
+          - not_null
+
+      - name: payment_method
+        description: "Method used to make the payment."
+
+        tests:
+          - not_null
+
+      - name: payment_status
+        description: "Current payment status."
+
+        tests:
+          - not_null
+
+      - name: amount
+        description: "Payment amount."
+
+        tests:
+          - not_null

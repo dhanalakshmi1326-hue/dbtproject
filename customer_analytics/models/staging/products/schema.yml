@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: stg_products
+
+    description: "Cleaned and standardized product records."
+
+    columns:
+
+      - name: product_id
+        description: "Unique identifier for each product."
+        tests:
+          - not_null
+          - unique
+
+      - name: product_name
+        description: "Name of the product."
+        tests:
+          - not_null
+
+      - name: category
+        description: "Product category."
+        tests:
+          - not_null
+
+      - name: price
+        description: "Current product price."
+        tests:
+          - not_null
